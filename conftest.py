@@ -1,4 +1,5 @@
 import pytest
+import constants as const
 
 from main import BooksCollector
 
@@ -10,15 +11,11 @@ def default_books_collector():
 
 @pytest.fixture
 def books_collector_with_books():
-    detective_book = 'Шерлок Холмс'
-    detective_genre = 'Детективы'
-    fantasy_book = 'Гарри Поттер'
-    fantasy_genre = 'Фантастика'
-
+    
     books_collector_with_books = BooksCollector()
-    books_collector_with_books.add_new_book(detective_book)
-    books_collector_with_books.set_book_genre(detective_book, detective_genre)
-    books_collector_with_books.add_new_book(fantasy_book)
-    books_collector_with_books.set_book_genre(fantasy_book, fantasy_genre)
+    books_collector_with_books.add_new_book(const.DETECTIVE_BOOK)
+    books_collector_with_books.set_book_genre(const.DETECTIVE_BOOK, const.DETECTIVE_GENRE)
+    books_collector_with_books.add_new_book(const.FANTASY_BOOK)
+    books_collector_with_books.set_book_genre(const.FANTASY_BOOK, const.FANTASY_GENRE)
 
     return books_collector_with_books
